@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AE EDU Podium &amp; Proof — Case &amp; Clash (Book 2B) Audio, Video &amp; Study Hub</title>
+  <style>
+    :root {
+      --col: #0369A1;
+      --tint: #F0F9FF;
+      --col-dark: #065280;
+      --opp: #9A4B2C;
+      --opp-tint: #FBF1EC;
+      --ink: #0F172A;
+      --paper: #F8FAFC;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+    .topbar { background: #FFFFFF; border-bottom: 3px solid var(--col); padding: 11px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand img { height: 34px; width: auto; display: block; }
+    .brand-title { font-family: Georgia, serif; font-size: 18.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-title span { color: var(--col); }
+    .pill-btn { border: 1.5px solid var(--col); background: #FFFFFF; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12.5px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: background 0.12s ease, color 0.12s ease; }
+    .pill-btn.active, .pill-btn:hover { background: var(--col); color: #FFFFFF; }
+    .pill-dark { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+    .pill-dark:hover { background: var(--col-dark); border-color: var(--col-dark); color: #FFFFFF; }
+    .timer-pill { display: inline-flex; align-items: center; gap: 5px; background: #0F172A; color: #FFFFFF; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+    .timer-disp { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 14px; color: #FDE68A; min-width: 42px; text-align: center; }
+    .timer-pill button { background: #334155; color: #FFFFFF; border: 1px solid #475569; border-radius: 999px; padding: 3px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .timer-pill button:hover { background: var(--col); border-color: #FFFFFF; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 20px 18px 56px; }
+    .hero-card { background: #FFFFFF; border: 1.5px solid #E2E8F0; border-left: 7px solid var(--col); border-radius: 14px; padding: 18px 22px; display: grid; grid-template-columns: 124px 1fr; gap: 20px; align-items: center; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .hero-cover { width: 124px; border-radius: 8px; border: 1px solid #CBD5E1; box-shadow: 0 4px 12px rgba(15,23,42,0.12); display: block; }
+    .unit-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; border-bottom: 1.5px solid #E2E8F0; padding-bottom: 12px; }
+    .kr-tag { display: none; background: #FFF8EB; border: 1px solid #D97706; color: #92400E; font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 8px; margin-top: 8px; line-height: 1.48; }
+    body.show-kr .kr-tag { display: block; }
+    body.show-kr span.kr-tag { display: inline-block; margin-top: 0; padding: 2px 8px; }
+    .reading-card { background: #FFFFFF; border: 1.5px solid #CBD5E1; border-top: 5px solid var(--col); border-radius: 14px; padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 3px 12px rgba(15,23,42,0.04); }
+    .motion-banner { background: var(--tint); border: 1.5px solid var(--col); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
+    .motion-banner h3 { margin: 4px 0 0; font-family: Georgia, serif; font-size: 20px; color: var(--ink); }
+    .kw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px 14px; background: var(--tint); border: 1px solid var(--col); border-radius: 10px; padding: 12px 15px; margin: 12px 0 16px; font-size: 14px; }
+    .two-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
+    .side-box { border-radius: 11px; padding: 16px 18px; font-family: Georgia, serif; font-size: 16.5px; line-height: 1.72; border: 1.5px solid #CBD5E1; }
+    .side-pro { background: var(--tint); border-left: 5px solid var(--col); }
+    .side-con { background: var(--opp-tint); border-left: 5px solid var(--opp); }
+    .side-lbl { font-family: 'Segoe UI', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+    .yt-stage { position: relative; width: 100%; max-width: 680px; aspect-ratio: 16 / 9; background: #0F172A; border-radius: 10px; overflow: hidden; border: 1px solid #CBD5E1; margin: 12px 0; }
+    .yt-stage img { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; display: block; }
+    .yt-play-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(15,23,42,0.36); color: #FFFFFF; cursor: pointer; border: none; width: 100%; }
+    .yt-play-overlay:hover { background: rgba(15,23,42,0.20); }
+    .yt-play-pill { background: var(--col); color: #FFFFFF; font-weight: 800; font-size: 14.5px; padding: 10px 20px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,0.34); }
+    .game-card { background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+    .tile { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 12px 14px; font-weight: 600; cursor: pointer; text-align: left; font-size: 14.5px; line-height: 1.44; }
+    .tile:hover { border-color: var(--col); background: #FFFFFF; }
+    .tile.done { background: #ECFDF5; border-color: #059669; color: #065F46; }
+    .badge-strong { display: inline-block; background: #059669; color: #FFFFFF; font-weight: 800; font-size: 12px; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+    .badge-notquite { display: inline-block; background: #D97706; color: #FFFFFF; font-weight: 800; font-size: 12px; padding: 2px 9px; border-radius: 999px; margin-right: 6px; }
+    .gc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 14px; }
+    .gc-card { background: var(--tint); border: 1.5px solid var(--col); border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .book-viewer { background: #0F172A; border-radius: 14px; padding: 16px; color: #F8FAFC; margin-top: 18px; }
+    .bv-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .bv-spread { display: flex; gap: 10px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+    .bv-page { background: #FFFFFF; border-radius: 4px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.45); width: min(460px, 100%); cursor: pointer; }
+    .bv-page.single { width: min(760px, 100%); }
+    .bv-page img { width: 100%; height: auto; display: block; }
+    @media (max-width: 680px) {
+      .hero-card { grid-template-columns: 1fr; text-align: center; }
+      .hero-cover { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="hubAudio" preload="none"></audio>
+  <div class="topbar">
+    <a class="brand" href="./index.html">
+      <img src="./apple_logo_ringless_trimmed.png" draggable="false" alt="AE EDU"/>
+      <div class="brand-title">AE EDU <span>Podium &amp; Proof</span> &middot; Book 2B</div>
+    </a>
+    <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+      <a class="pill-btn" href="./index.html">&larr; All 6 Books</a>
+      <div class="timer-pill">
+        <span class="timer-disp" id="tDisp">01:00</span>
+        <button type="button" onclick="runTimer(45)">45s</button>
+        <button type="button" onclick="runTimer(60)">60s</button>
+        <button type="button" onclick="runTimer(90)">90s</button>
+        <button type="button" onclick="runTimer(150)">2.5m</button>
+        <button type="button" onclick="runTimer(15)">15s POI</button>
+        <button type="button" onclick="stopTimer()">Stop</button>
+      </div>
+      <a class="pill-btn pill-dark" id="topAssignLink" href="./assign.html?book=2b&amp;unit=1">Google Classroom Assignment</a>
+      <a class="pill-btn" href="./classroom_teacher.html?book=2b">Teacher Link Builder</a>
+      <button class="pill-btn" id="krToggleBtn" type="button" onclick="toggleKr()">Teacher Korean Helper</button>
+      <button class="pill-btn" type="button" onclick="stopAll()">Stop Audio</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-card">
+      <img class="hero-cover" src="./2b/cover.jpg" draggable="false" alt="Book 2B Cover"/>
+      <div>
+        <div style="font-size:12.5px;font-weight:800;letter-spacing:0.08em;color:var(--col);text-transform:uppercase;">
+          Book 2B &middot; Royal Cerulean Blue &middot; 6 Weekly Units &middot; 46 Pages &middot; Speech Target: 95–120 sec
+        </div>
+        <h1 style="margin:4px 0 6px;font-family:Georgia,serif;font-size:26px;">Case &amp; Clash &mdash; Pre-Emptive Shields, Live 15s POIs, Opportunity Cost &amp; Showcase Debate</h1>
+        <div style="color:#475569;font-size:14.5px;line-height:1.55;">Book 2B (Case &amp; Clash) puts live 15-second Points of Information, Pre-Emptive Shielding, Opportunity-Cost auditing, and cultural-heritage framing into practice across every unit. Units 5 and 6 culminate in a two-unit Showcase Debate arc on lowering the national voting age to 16, moving from dual-side stress-testing into full comparative &#x27;Even-If&#x27; Impact weighing.</div>
+      </div>
+    </div>
+
+    <div class="unit-tabs" id="unitTabs"></div>
+    <div class="mode-tabs">
+      <button class="pill-btn active" id="tab-read" type="button" onclick="setMode('read')">1. Briefing &amp; Model Speeches Audio (0.85x / 1.0x)</button>
+      <button class="pill-btn" id="tab-video" type="button" onclick="setMode('video')">2. Motion, Game Lab &amp; Curated Video</button>
+      <button class="pill-btn" id="tab-practice" type="button" onclick="setMode('practice')">3. Interactive Vocab &amp; Concept Practice</button>
+      <button class="pill-btn" id="tab-classroom" type="button" onclick="setMode('classroom')">4. Google Classroom &amp; Digital Pages (46p)</button>
+    </div>
+
+    <div id="mainStage"></div>
+  </div>
+
+  <script>
+    const DATA = {"code": "2B", "code_low": "2b", "tier": 2, "title": "Case & Clash", "subtitle": "Pre-Emptive Shields, Live 15s POIs, Opportunity Cost & Showcase Debate", "speech_time": "95–120 sec", "default_timer_sec": 105, "model_acronym": "A.R.E.I. + 15s POIs & Comparative Weighing", "color": "#0369A1", "tint": "#F0F9FF", "color_dark": "#065280", "opp": "#9A4B2C", "opp_tint": "#FBF1EC", "color_name": "Royal Cerulean Blue", "total_pages": 46, "overview": "Book 2B (Case & Clash) puts live 15-second Points of Information, Pre-Emptive Shielding, Opportunity-Cost auditing, and cultural-heritage framing into practice across every unit. Units 5 and 6 culminate in a two-unit Showcase Debate arc on lowering the national voting age to 16, moving from dual-side stress-testing into full comparative 'Even-If' Impact weighing.", "showcase_motion": "This House would lower the national voting age to 16.", "cover_url": "./2b/cover.jpg", "pages_imgs": ["./2b/pages/page_01.jpg", "./2b/pages/page_02.jpg", "./2b/pages/page_03.jpg", "./2b/pages/page_04.jpg", "./2b/pages/page_05.jpg", "./2b/pages/page_06.jpg", "./2b/pages/page_07.jpg", "./2b/pages/page_08.jpg", "./2b/pages/page_09.jpg", "./2b/pages/page_10.jpg", "./2b/pages/page_11.jpg", "./2b/pages/page_12.jpg", "./2b/pages/page_13.jpg", "./2b/pages/page_14.jpg", "./2b/pages/page_15.jpg", "./2b/pages/page_16.jpg", "./2b/pages/page_17.jpg", "./2b/pages/page_18.jpg", "./2b/pages/page_19.jpg", "./2b/pages/page_20.jpg", "./2b/pages/page_21.jpg", "./2b/pages/page_22.jpg", "./2b/pages/page_23.jpg", "./2b/pages/page_24.jpg", "./2b/pages/page_25.jpg", "./2b/pages/page_26.jpg", "./2b/pages/page_27.jpg", "./2b/pages/page_28.jpg", "./2b/pages/page_29.jpg", "./2b/pages/page_30.jpg", "./2b/pages/page_31.jpg", "./2b/pages/page_32.jpg", "./2b/pages/page_33.jpg", "./2b/pages/page_34.jpg", "./2b/pages/page_35.jpg", "./2b/pages/page_36.jpg", "./2b/pages/page_37.jpg", "./2b/pages/page_38.jpg", "./2b/pages/page_39.jpg", "./2b/pages/page_40.jpg", "./2b/pages/page_41.jpg", "./2b/pages/page_42.jpg", "./2b/pages/page_43.jpg", "./2b/pages/page_44.jpg", "./2b/pages/page_45.jpg", "./2b/pages/page_46.jpg"], "units": [{"num": 1, "tab_label": "Unit 1", "skill": "Pre-Emptive Rebuttal & Evidence Comparison", "skill_title": "Pre-Emptive Shielding: Blocking the Obvious Attack Before Opponents Stand", "skill_explain": "When you know exactly what the other bench will argue, do not wait passively to get hit! Build a 15-second Pre-Emptive Shield directly into your constructive speech: 'Opponents will claim abolishing homework lowers math mastery; however, in-school guided practice solves skill review equally regardless of home tutoring wealth.'", "motion": "This House would abolish daily homework for all students before high school.", "goal": "Neutralize predictable counterarguments inside your constructive case and defend 15-second POIs using curated educational studies.", "pages_label": "Student Book pp. 5–10", "pages_range": "5-10", "pdf_page_start": 6, "kr_overview": "선제적 방어 (Pre-Emptive Shield): 상대 팀이 제기할 가장 뻔한 반론을 우리 팀 입론 안에서 미리 짚고 해결책을 제시해 상대의 공격력을 무력화합니다.", "vocab": [{"w": "abolish (v.)", "clue": "", "def": "To officially end a policy, requirement, or system.", "kr": ""}, {"w": "pre-emptive (adj.)", "clue": "", "def": "Addressing an expected objection early before an opponent raises it.", "kr": ""}, {"w": "spaced repetition (n.)", "clue": "", "def": "Reviewing new concepts across short intervals so memory consolidates.", "kr": ""}, {"w": "socioeconomic gap (n.)", "clue": "", "def": "Unequal home resources such as quiet rooms, tutors, or parent availability.", "kr": ""}, {"w": "autonomous study (n.)", "clue": "", "def": "Self-directed time management and independent problem-solving habits.", "kr": ""}, {"w": "diminishing returns (n.)", "clue": "", "def": "When adding extra hours produces almost zero new learning gain while raising fatigue.", "kr": ""}], "brief_title": "Curated Three-Source Research Lab", "brief_badge": "Contrasting Evidence Briefing", "pro_lbl": "Source A · Duke University Homework Meta-Analysis & OECD PISA Brief (Pro)", "pro_txt": "Syntheses of over 60 studies found almost zero correlation between daily homework and academic test gains in elementary school, and diminishing returns beyond 45–60 minutes in middle school, while excessive nightly worksheets strongly increased sleep loss, family conflict, and burnout.", "con_lbl": "Source B · Cognitive Retention & Secondary Transition Study (Con)", "con_txt": "Memory research on the 'forgetting curve' shows learners lose over 50% of new math problems and foreign-language vocabulary within 48 hours without independent spaced-repetition practice. Students entering high school with zero independent homework habits reported sharp freshman-year GPA drops.", "ctx_lbl": "Source C · Equity & Home Environment Audit (Context)", "ctx_txt": "Homework outcomes reflect home resources heavily: students with private tutors or quiet desks finish smoothly, whereas peers caring for siblings or lacking home help get penalized for unfinished night worksheets rather than classroom effort.", "check_qs": ["1. Evidence Contrast (Source A vs. Source B): Where do daily worksheets hit diminishing returns, and why does cognitive science still value spaced practice?", "2. Fairness & POI Link (Source C): How does home-resource inequality strengthen Gov's [I] Impact, and what ≤15s POI can Opp ask about high-school readiness?"], "drill_title": "Pre-Emptive Shielding: Blocking the Obvious Attack Before Opponents Stand", "drill_prompt": "Pre-Emptive Shield Drill: Suppose Government proposes abolishing daily middle-school homework. Write 1 sentence anticipating Opposition's 'high-school shock' argument and pre-empting it cleanly inside PM's setup:", "sample_pro": "[PM] We abolish mandatory daily take-home homework before high school, replacing it with 20-minute supervised in-school review labs and optional pleasure reading. [A.R.E.I.] Meta-analyses of 60+ studies show heavy pre-high-school worksheets yield minimal test gains while draining sleep and grading home tutoring wealth rather than student effort. Moving practice inside school guarantees equal support and healthy evenings.", "sample_con": "[LO] Abolishing daily homework altogether throws out essential brain science to fix bad busywork. [A.R.E.I.] Cognitive retention studies prove learners forget over half of new math and vocabulary within 48 hours without brief independent spaced practice. Instead of a total ban that leaves ninth graders unprepared for high school, capping middle-school homework at 35 purposeful minutes builds self-discipline and memory fairly.", "briefing_mp3": "./2b/audio/u1_briefing.mp3", "speeches_mp3": "./2b/audio/u1_speeches.mp3", "game_title": "60-Second Cross-Exam Hot Seat: Homework Trial", "game_overview": "Deliver a 60-second A.R.E.I. case with one built-in Pre-Emptive Shield while opponents test you with live 15-second POIs!", "game_rules": ["Speaker delivers a 60-second Pro or Con case on one school-learning prompt below (0:00–0:15 and 0:45–1:00 protected).", "Between 0:15 and 0:45, two opponents stand silently to offer 15s POIs; speaker waves one down and answers ONE cleanly.", "Earn 3 points for landing both a Pre-Emptive Shield and a crisp Impact before 1:00!"], "game_prompts": ["Trial A: Replace traditional letter grades (A–F) in middle school with written skill feedback.", "Trial B: Cap all evening school study and private-academy homework at 8:30 p.m. nationwide.", "Trial C: Make summer vacation reading lists 100% student-chosen rather than assigned classics."], "yt": {"badge": "Unit 1 Curated Topic Video", "channel": "ClipMan", "title": "Why Finland Gives Students Almost No Homework", "watch_url": "https://www.youtube.com/watch?v=0xIC2CPEPPo", "embed_url": "https://www.youtube-nocookie.com/embed/0xIC2CPEPPo?rel=0", "thumb_url": "https://i.ytimg.com/vi/0xIC2CPEPPo/hqdefault.jpg", "search_url": "https://www.youtube.com/results?search_query=Does+Daily+Homework+Help+or+Hurt+Middle+School+Students%3F+educational+news+explainer"}, "mcqs": [{"cat": "Unit 1 Concept & Clash Check", "q": "What is a Pre-Emptive Shield in Unit 1?", "opts": ["Anticipating and neutralizing a predictable opponent objection directly inside your constructive case.", "Refusing to accept any Points of Information across all four constructive speeches.", "Saving your best evidence until after the judge signs the ballot."], "ok_idx": 0}, {"cat": "Unit 1 Concept & Clash Check", "q": "What does memory research on the 'forgetting curve' show in Unit 1 Source B?", "opts": ["Elementary worksheets double IQ scores every week.", "Learners forget over 50% of new math and vocabulary within 48 hours without brief spaced practice.", "High school freshmen never need independent study habits."], "ok_idx": 1}]}, {"num": 2, "tab_label": "Unit 2", "skill": "Multi-Stakeholder Clash & Historical Framing", "skill_title": "Competing Moral Lenses: Cultural Restitution vs. Universal Public Access", "skill_explain": "Cultural-heritage debates clash over two deep principles: Historical Justice & Identity (returning treasures taken during colonial rule or war to the descendants who built them) versus Universal Encyclopedic Access & Preservation (displaying world civilizations side-by-side for millions of global visitors under climate-controlled conservation).", "motion": "This House would require museums to return historical artifacts to their countries of origin.", "goal": "Frame competing ethical, legal, and cultural-access claims across multiple global stakeholders and clash using grouped rebuttals.", "pages_label": "Student Book pp. 11–16", "pages_range": "11-16", "pdf_page_start": 12, "kr_overview": "다자 이해관계자와 역사적 맥락: 문화유산 반환 논제에서 기원국의 역사적 정체성 회복과 세계 박물관의 보편적 교육·교류 가치를 입체적으로 대조합니다.", "vocab": [{"w": "repatriation (n.)", "clue": "", "def": "Returning cultural artifacts or artworks to their country or community of origin.", "kr": ""}, {"w": "provenance (n.)", "clue": "", "def": "The documented history of how an object was acquired and transferred over time.", "kr": ""}, {"w": "cultural heritage (n.)", "clue": "", "def": "Monuments, manuscripts, and art expressing a people's history and identity.", "kr": ""}, {"w": "encyclopedic museum (n.)", "clue": "", "def": "A global museum displaying artifacts from many civilizations under one roof.", "kr": ""}, {"w": "colonial coercion (n.)", "clue": "", "def": "Taking treasures under uneven military occupation or imperial rule.", "kr": ""}, {"w": "stewardship (n.)", "clue": "", "def": "Careful preservation and protection of fragile items for future humanity.", "kr": ""}], "brief_title": "Curated Three-Source Research Lab", "brief_badge": "Contrasting Evidence Briefing", "pro_lbl": "Source A · UNESCO Cultural Restitution & Post-Colonial Heritage Brief (Pro)", "pro_txt": "Thousands of sacred sculptures, royal archives (such as Korea's Joseon Uigwe returned from France in 2011), and architectural reliefs were removed during military raids or colonial rule without consent. Modern origin nations (including Egypt, Greece, Nigeria, and South Korea) have built world-class climate-controlled national museums so citizens can study their own heritage without flying overseas.", "con_lbl": "Source B · Universal Museums & Shared Human History Declaration (Con)", "con_txt": "Encyclopedic museums in London, Paris, and New York allow millions of students and immigrants to compare Egyptian, Greek, Asian, and African artistry side by side in one visit, fostering cross-cultural respect. A blanket mandate to return all foreign artifacts (including items legally traded centuries ago or originating from conflict zones) could empty global galleries and risk fragile relics.", "ctx_lbl": "Source C · Long-Term Reciprocal Loan & Digital Replica Model (Context)", "ctx_txt": "Recent museum agreements return legal ownership of looted treasures to origin countries while arranging rotating five-year international exhibitions and high-precision physical replicas so global classrooms still experience world cultures.", "check_qs": ["1. Refuting Old Excuses (Source A): How do modern national museums in origin countries challenge the traditional 'preservation' excuse against repatriation?", "2. Scope & Nuance (Sources B & C): Why is the difference between 'looted under force' and 'all historical artifacts' crucial, and how does Source C bridge cultural exchange?"], "drill_title": "Competing Moral Lenses: Cultural Restitution vs. Universal Public Access", "drill_prompt": "Grouped Counter-Frame Drill: Opposition claims (1) 'Origin countries might lack climate-controlled vaults' and (2) 'Fewer international tourists will see the art.' Group both points and write a 2-sentence Government rebuttal:", "sample_pro": "[PM] We require museums to repatriate historical artifacts removed through war, colonial rule, or unconsented excavation, while encouraging voluntary international loan tours. [A.R.E.I.] Keeping looted treasures locks young citizens in origin nations away from their own identity; modern museums in Seoul, Cairo, and Athens protect artifacts safely while restoring historical justice.", "sample_con": "[LO] Sweeping mandates to return historical artifacts empty the very world galleries that teach millions of diverse visitors how human civilizations connect. [A.R.E.I.] Many collections were acquired through centuries-old trade or rescued from destruction, and fragmenting every art piece strictly within modern national borders replaces shared human heritage with cultural isolation—whereas shared stewardship and digital/traveling loans serve everyone.", "briefing_mp3": "./2b/audio/u2_briefing.mp3", "speeches_mp3": "./2b/audio/u2_speeches.mp3", "game_title": "Museum Curators vs. Heritage Envoys (60s Pitch & POI)", "game_overview": "Step before the UNESCO Heritage Tribunal! Pitch your side on a famous artifact case and defend one 15-second tribunal POI!", "game_rules": ["Choose one Heritage Tribunal case below with a teammate or coach (Curator vs. Origin Envoy).", "Each speaker delivers a 50-second A.R.E.I. argument citing fairness, preservation, or 3D/loan alternatives.", "Tribunal peers ask ONE 15-second POI testing edge cases (peacefully traded items vs. looted royal archives)!"], "game_prompts": ["Case 1: Royal Korean Uigwe manuscripts & temple bronzes held in overseas collections.", "Case 2: Ancient Greek Parthenon Marbles & Benin Bronzes displayed in European capitals.", "Case 3: Replacing returned originals in global museums with high-precision 3D replicas and rotating loan treaties."], "yt": {"badge": "Unit 2 Curated Topic Video", "channel": "Vox", "title": "The British Museum is full of stolen artifacts", "watch_url": "https://www.youtube.com/watch?v=hoTxiRWrvp8", "embed_url": "https://www.youtube-nocookie.com/embed/hoTxiRWrvp8?rel=0", "thumb_url": "https://i.ytimg.com/vi/hoTxiRWrvp8/hqdefault.jpg", "search_url": "https://www.youtube.com/results?search_query=Should+Museums+Return+Historical+Artifacts+to+Origin+Countries%3F+educational+news+explainer"}, "mcqs": [{"cat": "Unit 2 Concept & Clash Check", "q": "How do modern national museums in origin countries refute old excuses against repatriation in Unit 2?", "opts": ["By banning all domestic students from visiting art galleries.", "By melting ancient bronze sculptures into modern coins.", "Origin nations operate world-class climate-controlled museums, and rotating loan treaties keep global exchange alive."], "ok_idx": 2}, {"cat": "Unit 2 Concept & Clash Check", "q": "What real 2011 heritage return is cited in Unit 2 Source A?", "opts": ["Royal Korean Joseon Uigwe manuscripts returned from France to South Korea.", "Ancient Roman aqueduct stones shipped from Italy to Brazil.", "Egyptian pyramids relocated to central New York."], "ok_idx": 0}]}, {"num": 3, "tab_label": "Unit 3", "skill": "Policy Cost-Benefit & Trade-Off Weighing", "skill_title": "Follow the Money: Auditing Policy Benefits Against Opportunity Cost", "skill_explain": "Whenever a motion makes a public service '100% free,' remember nothing is truly costless: taxpayers or transit agencies cover the fare gap! Government proves the public investment pays back in student opportunity, cleaner air, and lifelong transit ridership; Opposition audits whether lost fare revenue starves bus frequency, maintenance, and safety.", "motion": "This House would make all public buses and subways 100% free for riders under age 20.", "goal": "Audit municipal budget opportunity costs against youth mobility, family equity, and lifelong green-transit habits.", "pages_label": "Student Book pp. 17–22", "pages_range": "17-22", "pdf_page_start": 18, "kr_overview": "기회비용 (Opportunity Cost) 분석: '무상 정책' 이면의 예산 기회비용을 추적하여 보편적 혜택과 선별적 지원+서비스 확충 대안을 정교하게 비교합니다.", "vocab": [{"w": "fare subsidy (n.)", "clue": "", "def": "Public tax funding used to cover or lower passenger ticket prices.", "kr": ""}, {"w": "opportunity cost (n.)", "clue": "", "def": "Improvements (like more frequent buses or safety doors) lost when money funds free fares.", "kr": ""}, {"w": "youth mobility (n.)", "clue": "", "def": "Young people's ability to travel safely to schools, libraries, sports, and part-time jobs.", "kr": ""}, {"w": "induced demand (n.)", "clue": "", "def": "Extra short trips taken simply because rides cost zero rather than walking one stop.", "kr": ""}, {"w": "ridership habit (n.)", "clue": "", "def": "Forming a routine of choosing buses and subways over private cars into adulthood.", "kr": ""}, {"w": "progressive equity (n.)", "clue": "", "def": "Helping lower-income multi-child families who spend a large share of cash on transit.", "kr": ""}], "brief_title": "Curated Three-Source Research Lab", "brief_badge": "Contrasting Evidence Briefing", "pro_lbl": "Source A · European & U.S. Youth Fare-Free Transit Pilots (Estonia / Boston / Seattle) (Pro)", "pro_txt": "Cities introducing free under-20 transit passes recorded 25–38% increases in youth bus and rail trips to libraries, weekend cultural centers, internships, and after-school sports, alongside measurable drops in high-school truancy and household transport stress for multi-child families.", "con_lbl": "Source B · Metropolitan Transit Finance & Service Quality Audit (Con)", "con_txt": "Youth and student fares represent hundreds of millions in annual operating revenue for major metro networks already running deficits. In several fare-free trials, 40% of new youth trips replaced short walks or bike rides rather than car trips, increasing rush-hour crowding while delaying spending on new buses and cleaner stations.", "ctx_lbl": "Source C · Targeted Low-Income Youth Pass Comparison (Context)", "ctx_txt": "Providing 100% free transit cards specifically to lower-income households and disabled youth costs less than one-third of a universal under-20 program, preserving fare revenue from affluent families to expand bus routes in underserved suburbs.", "check_qs": ["1. Social & Educational Impact (Source A): Beyond saving pocket change, how did fare-free youth transit change school attendance and enrichment access?", "2. Fiscal Trade-Off (Sources B & C): What unexpected crowding effect appeared in Source B, and how does Source C set up Opposition's targeted counter-plan?"], "drill_title": "Follow the Money: Auditing Policy Benefits Against Opportunity Cost", "drill_prompt": "Opportunity-Cost POI Drill: Write ONE sharp ≤15s Opposition POI asking Government where the lost subway/bus fare money comes from, THEN write Government's 1-sentence answer:", "sample_pro": "[PM] Public transit for under-20 youth should work just like public libraries and sidewalks—100% free at the tap gate, funded by downtown car-congestion fees. [A.R.E.I.] Seattle and Boston pilots proved free youth passes cut truancy and raised trips to libraries and jobs by over 30%, without stigmatizing low-income students through poverty paperwork.", "sample_con": "[LO] A free bus card means nothing if the bus arrives overcrowded or twenty minutes late! [A.R.E.I.] Metro audits show universal free youth fares drain critical operating budgets while 40% of extra trips simply replace short eight-minute walks. Providing free cards specifically to low-income youth preserves two-thirds of the budget to run safer, more frequent buses for everyone.", "briefing_mp3": "./2b/audio/u3_briefing.mp3", "speeches_mp3": "./2b/audio/u3_speeches.mp3", "game_title": "City Budget Council: $200 Million Transit Pitch", "game_overview": "Two rival transit plans compete for the exact same $200 million city budget: win the Mayor's vote in 60 seconds!", "game_rules": ["Split pairs into Plan A ($0 Youth Transit Card for everyone under 20) vs. Plan B (Keep youth fares, spend $200M on 2x faster bus lanes, night shuttles & low-income passes).", "Each speaker pitches for 50 seconds using Ethos/Logos/Pathos + A.R.E.I. Impact, taking 1 quick POI.", "Listeners vote on which plan helps real students more at 7:45 a.m. and 9:30 p.m.!"], "game_prompts": ["Test 1: A low-income family with three teenagers commuting daily across two bus transfers.", "Test 2: Students riding one subway stop instead of walking 8 minutes, crowding rush-hour trains.", "Test 3: Expanding free youth passes vs. funding late-evening safe student shuttle buses in outer districts."], "yt": {"badge": "Unit 3 Curated Topic Video", "channel": "DW Planet A", "title": "Can free public transport fix traffic?", "watch_url": "https://www.youtube.com/watch?v=bMtGkrXN6Ac", "embed_url": "https://www.youtube-nocookie.com/embed/bMtGkrXN6Ac?rel=0", "thumb_url": "https://i.ytimg.com/vi/bMtGkrXN6Ac/hqdefault.jpg", "search_url": "https://www.youtube.com/results?search_query=Free+Public+Transit+for+Youth+%26+Cities%3A+Does+It+Work%3F+educational+news+explainer"}, "mcqs": [{"cat": "Unit 3 Concept & Clash Check", "q": "In Unit 3 policy analysis, what does 'Opportunity Cost' measure?", "opts": ["The price printed on a plastic subway card.", "Alternative transit improvements (such as more frequent buses) sacrificed when funds pay for universal free fares.", "How fast an express train travels between two stations."], "ok_idx": 1}, {"cat": "Unit 3 Concept & Clash Check", "q": "How does Unit 3 Source C allow Opposition to help low-income students at one-third the budget cost?", "opts": ["By shutting down all suburban bus lines after 4:00 p.m.", "By doubling ticket prices for low-income families.", "By giving 100% free passes specifically to lower-income and disabled youth while keeping affluent fares for bus service."], "ok_idx": 2}]}, {"num": 4, "tab_label": "Unit 4", "skill": "Cultural Synthesis & Weighing Intangibles", "skill_title": "Weighing Intangible Values: Public Accessibility vs. Historical Authenticity", "skill_explain": "Not every debate is about money or hospitals: some test how a society honors its history! When clashing over historic palace signboards (such as Gwanghwamun Gate), define your weighing lens clearly: Should national landmarks prioritize living democratic readability for every citizen today (Hangul), or preserve exact original historical artifacts as they stood when built (Hanja)?", "motion": "This House would replace historical Chinese-character signboards on national heritage palaces with Hangul signboards.", "goal": "Weigh democratic linguistic accessibility and cultural pride against historical authenticity across heritage stakeholders before Units 5–6 Showcase.", "pages_label": "Student Book pp. 23–28", "pages_range": "23-28", "pdf_page_start": 24, "kr_overview": "무형 가치의 비교 우위: 역사적 원형 보존(Hanja 현판)과 민주적 소통·상징성(한글 현판)처럼 수치화하기 어려운 핵심 가치의 판단 기준을 제시합니다.", "vocab": [{"w": "authenticity (n.)", "clue": "", "def": "Remaining faithful to the original historical form, materials, and script of an era.", "kr": ""}, {"w": "accessibility (n.)", "clue": "", "def": "Ensuring every citizen and young student can read and understand public heritage directly.", "kr": ""}, {"w": "calligraphy (n.)", "clue": "", "def": "Artistic brush lettering carrying historical and aesthetic craftsmanship.", "kr": ""}, {"w": "anachronism (n.)", "clue": "", "def": "Placing a modern style onto a structure built in a different historical period.", "kr": ""}, {"w": "living heritage (n.)", "clue": "", "def": "The view that national monuments evolve to reflect democratic public identity.", "kr": ""}, {"w": "bilingual plaque (n.)", "clue": "", "def": "An explanatory display placed beside an original monument to translate and teach context.", "kr": ""}], "brief_title": "Curated Three-Source Research Lab", "brief_badge": "Contrasting Evidence Briefing", "pro_lbl": "Source A · Hangul Cultural Movement & Civic Literacy Brief (Pro)", "pro_txt": "King Sejong created Hangul inside Gyeongbokgung Palace specifically so ordinary citizens (not just elites reading classical Chinese) could read and share knowledge. Today, most schoolchildren and younger citizens cannot read complex Hanja plaques on Korea's flagship national gate without an app, turning a symbol of national pride into an unreadable puzzle.", "con_lbl": "Source B · International Venice Charter & Architectural Historians' Review (Con)", "con_txt": "Global UNESCO restoration charters state that historic reconstruction must follow verified original records (such as the 1865 Gwanghwamun calligraphy penned by Training Commander Im Tae-yeong) rather than rewriting history to match modern preferences. Replacing 19th-century palace plaques with modern Hangul alters historic truth, just like translating ancient Latin inscriptions carved on Rome's Pantheon into modern English.", "ctx_lbl": "Source C · Companion Exhibition & Eye-Level Interpretation Survey (Context)", "ctx_txt": "Heritage visitor surveys show 88% of students understood palace names and meanings immediately when clear eye-level Hangul and English storyboards stood beside preserved original gate plaques.", "check_qs": ["1. Symbolic Resonance (Source A): Why is Gyeongbokgung's main gate uniquely connected to the democratic purpose of Hangul?", "2. Restoration Standards (Sources B & C): Why do historians compare changing Hanja palace plaques to rewriting Latin on Roman ruins, and what alternative does Source C offer?"], "drill_title": "Weighing Intangible Values: Public Accessibility vs. Historical Authenticity", "drill_prompt": "Weighing Lens Drill: Write 1 sentence explaining why 'Historical Authenticity' should govern restoration rules (Opp), AND 1 sentence explaining why 'Democratic Readability & King Sejong's Spirit' should outweigh on national symbols (Gov):", "sample_pro": "[PM] Gyeongbokgung is the exact palace where King Sejong created Hangul so ordinary people would never again be shut out by elite script. [A.R.E.I.] Placing Hangul on national palace gates—while preserving 1865 Hanja artifacts safely inside the Palace Museum—lets every child and citizen read their nation's proudest landmark directly without erasing history.", "sample_con": "[LO] Restoring a historical palace is archaeology, not modern graphic design. [A.R.E.I.] Under UNESCO restoration charters, rebuilding a 19th-century royal gate requires restoring its documented 1865 calligraphy accurately, just as Italy keeps ancient Latin carved on the Pantheon. Eye-level Hangul plaques teach 88% of visitors the full meaning while keeping historical truth intact.", "briefing_mp3": "./2b/audio/u4_briefing.mp3", "speeches_mp3": "./2b/audio/u4_speeches.mp3", "game_title": "Heritage Commission Hearing & Rapid POI Defense", "game_overview": "Argue before the National Cultural Heritage Committee and answer sharp 15-second POIs on restoration ethics!", "game_rules": ["Form 3-person teams (Hangul Signboard Advocates vs. Original Artifact Preservationists).", "Deliver 50-second committee statements on one heritage prompt below, accepting 1 live 15s POI.", "Whip speaker summarizes the Clash in 25 seconds without adding any new historical examples!"], "game_prompts": ["Hearing 1: Installing modern wheelchair elevators inside 500-year-old wooden palace halls.", "Hearing 2: Repainting faded ancient temple murals in bright original colors vs. leaving aged wood untouched.", "Hearing 3: Hanging a Hangul Gwanghwamun plaque atop the gate vs. displaying Hangul explanations at eye level below."], "yt": {"badge": "Unit 4 Curated Topic Video", "channel": "KBS News", "title": "Gwanghwamun Gate Signboard Change Report (KBS News)", "watch_url": "https://www.youtube.com/watch?v=aNaqGgjVbzk", "embed_url": "https://www.youtube-nocookie.com/embed/aNaqGgjVbzk?rel=0", "thumb_url": "https://i.ytimg.com/vi/aNaqGgjVbzk/hqdefault.jpg", "search_url": "https://www.youtube.com/results?search_query=Gwanghwamun+Signboard+Hangul+vs+Hanja+Heritage+Debate+educational+news+explainer"}, "mcqs": [{"cat": "Unit 4 Concept & Clash Check", "q": "What international restoration principle does Unit 4 Source B cite regarding historic palace plaques?", "opts": ["UNESCO Venice Charter standards requiring faithful restoration to documented period records (such as 1865 calligraphy).", "Rewriting every ancient monument into modern slang every ten years.", "Removing all explanatory signs from national parks."], "ok_idx": 0}, {"cat": "Unit 4 Concept & Clash Check", "q": "Why does Government argue Gyeongbokgung's gate holds special symbolic weight for Hangul in Unit 4?", "opts": ["Hangul was invented in Europe three centuries after Gwanghwamun burned.", "King Sejong created Hangul inside Gyeongbokgung specifically so all citizens could read freely.", "No tourists ever visit Gwanghwamun Gate."], "ok_idx": 1}]}, {"num": 5, "tab_label": "Unit 5", "skill": "Advanced Case Building & Strategy (Showcase Prep)", "skill_title": "Two-Week Showcase Arc (Part 1): Stress-Testing Both Sides of Voting at 16", "skill_explain": "Units 5 and 6 form a two-week Showcase arc on lowering the national voting age to 16! Great tournament teams never prepare only their own side: in Unit 5 you build BOTH Government and Opposition cases, stress-test every weakness in practice scrimmages, and lock your team's strongest strategy.", "motion": "This House would lower the national voting age to 16 (Case Prep).", "goal": "Architect a championship-caliber 3-speaker case (Two Distinct A.R.E.I. Pillars + Pre-Emptive Rebuttal + POI Arsenal + Whip Clash Matrix) ahead of next unit's Showcase!", "pages_label": "Student Book pp. 29–34", "pages_range": "29-34", "pdf_page_start": 30, "kr_overview": "쇼케이스 준비: 양측 케이스 스트레스 테스트: 만 16세 참정권 논제의 찬반 양측 논리를 모두 구축하고 'Cold vs. Hot Cognition' 근거를 실전 스크리미지로 검증합니다.", "vocab": [{"w": "franchise / suffrage (n.)", "clue": "", "def": "The constitutional right of citizens to vote in public elections.", "kr": ""}, {"w": "civic engagement (n.)", "clue": "", "def": "Participating in community life, policy debates, and elections.", "kr": ""}, {"w": "stakeholder (n.)", "clue": "", "def": "Anyone directly affected by government laws, such as education or climate policy.", "kr": ""}, {"w": "cognitive maturity (n.)", "clue": "", "def": "Brain development governing impulse control vs. calm, unhurried judgment.", "kr": ""}, {"w": "turnout (n.)", "clue": "", "def": "The percentage of eligible voters who actually cast a ballot.", "kr": ""}, {"w": "taxation without representation", "clue": "", "def": "Paying taxes on wages or purchases without having a vote on laws.", "kr": ""}], "brief_title": "Curated Three-Source Research Lab", "brief_badge": "Contrasting Evidence Briefing", "pro_lbl": "Source A · Austria Post-2007 Voting-Age Lowering Study (Pro)", "pro_txt": "In 2007, Austria lowered its national voting age to 16. Election data showed 16- and 17-year-olds voted at high turnout rates (~75%, higher than 18-to-21-year-olds voting for the first time) and scored comparably to young adults on political-knowledge surveys after school civics lessons.", "con_lbl": "Source B · Developmental Neuroscience & Legal-Threshold Review (Con)", "con_txt": "While 16-year-olds match adults in 'cold' classroom logic puzzles, Adolescent Brain Cognitive Development research notes peer-conformity sensitivity and emotional-media reactivity continue maturing through ages 18–21, the same reason democracies set jury duty, full legal contracts, and military service at 18.", "ctx_lbl": "Source C · Youth Policy Representation Audit (Context)", "ctx_txt": "Because older citizens vote at much higher rates than young adults, national budgets frequently prioritize pensions and short-term tax cuts over public transit, school mental health, and youth job training.", "check_qs": ["1. Empirical Turnout Evidence (Source A & C): Why did 16–17-year-olds in Austria turn out at higher rates than 19-year-old first-time voters?", "2. Cold vs. Hot Cognition (Source B): How can Gov use 'cold cognition' (unhurried ballot voting) while Opp uses 'peer/social-media conformity'?"], "drill_title": "Two-Week Showcase Arc (Part 1): Stress-Testing Both Sides of Voting at 16", "drill_prompt": "Pre-Emptive Shield Drill: Suppose Opposition says, '16-year-olds just copy their parents' political opinions!' Write a 2-sentence Government pre-emptive answer using A.R.E.I.:", "sample_pro": "[PM] Voting is a 'cold cognition' decision made calmly over weeks, not an impulsive car chase. [E] When Austria lowered its voting age to 16, 75% of 16-and-17-year-olds voted—outperforming 19-year-olds—while civics classes turned classrooms into real democratic forums. [I] Including 16-year-olds forces lawmakers to care about school mental health, transit, and long-term climate policy.", "sample_con": "[LO] Democracies draw a consistent legal line at 18 for jury service, binding contracts, and military duty because civic responsibility and full legal adulthood belong together. [E] Cognitive studies show mid-teens remain uniquely vulnerable to peer conformity and viral social-media campaigns, while still financially dependent on parents. [I] Youth councils and school civics build voice safely without rushing the national ballot.", "briefing_mp3": "./2b/audio/u5_briefing.mp3", "speeches_mp3": "./2b/audio/u5_speeches.mp3", "game_title": "60-Second Elevator Case Pitch & Rapid Switch", "game_overview": "Pitch Government in 60 seconds, then on the bell, spin 180 degrees and pitch Opposition in 60 seconds!", "game_rules": ["Team up with a classmate or coach. Speaker A gets 60 seconds to pitch the strongest Government case for Voting at 16.", "Bell rings! Speaker A immediately switches sides and gets 45 seconds to attack their OWN speech from Opposition's lens!", "Speaker B scores which side sounded sharper and suggests 1 missing piece of evidence for next unit's Showcase."], "game_prompts": ["Angle 1 (Civic Habit): Voting while still living at home & taking civics class vs. voting first at 18 during busy college/work moves.", "Angle 2 (Policy Stakes): 16-year-olds work part-time jobs, pay sales/income taxes, and live longest with education & climate laws.", "Angle 3 (Maturity & Consistency): Society restricts driving, military service, jury duty, and contracts until 18; why treat voting differently?"], "yt": {"badge": "Unit 5 Curated Topic Video", "channel": "Polar Percs", "title": "The Debate on Lowering the Voting Age to 16: Pros and Cons", "watch_url": "https://www.youtube.com/watch?v=PadSzcrSI8M", "embed_url": "https://www.youtube-nocookie.com/embed/PadSzcrSI8M?rel=0", "thumb_url": "https://i.ytimg.com/vi/PadSzcrSI8M/hqdefault.jpg", "search_url": "https://www.youtube.com/results?search_query=Should+the+National+Voting+Age+Be+Lowered+to+16%3F+%28Case+Prep%29+educational+news+explainer"}, "mcqs": [{"cat": "Unit 5 Concept & Clash Check", "q": "In Unit 5 Source A, what happened when Austria lowered its national voting age to 16?", "opts": ["Voter turnout dropped below 10 percent nationwide.", "High schools canceled all civics and history courses.", "16- and 17-year-olds voted at ~75% turnout (higher than 19-year-old first-time voters) backed by school civics."], "ok_idx": 2}, {"cat": "Unit 5 Concept & Clash Check", "q": "How does Unit 5 distinguish 'cold cognition' from 'hot cognition' in adolescent brain studies?", "opts": ["Ballot voting is calm, unhurried 'cold' deliberation over weeks rather than split-second 'hot' peer impulse.", "Cold cognition only works during winter elections in December.", "Adults over thirty never experience social-media bias."], "ok_idx": 0}]}, {"num": 6, "tab_label": "Unit 6", "skill": "Mid-Year Showcase Debate", "skill_title": "Two-Week Showcase Arc (Part 2): Delivering & Judging the Championship Round", "skill_explain": "Today is Showcase Day! Upgrade your Unit 5 scrimmage notes using deeper comparative weighing: even when both teams prove a real point, explain WHY your team's Impact outweighs in scope (how many people), duration (lifelong habit vs. two-year wait), or democratic fairness.", "motion": "This House would lower the national voting age to 16 (Showcase Round).", "goal": "Deliver a polished 2-minute Parliamentary speech integrating A.R.E.I., Ethos/Pathos/Logos, Status-Quo Framing, and 15s POI defense, and adjudicate peers with evidence-based ballots.", "pages_label": "Student Book pp. 35–40", "pages_range": "35-40", "pdf_page_start": 36, "kr_overview": "그랜드 쇼케이스: 'Even-If' 비교 우위: 상대의 최선 논점을 일부 인정하더라도('Even if...') 영향의 범위와 평생 지속성에서 우리 팀 임팩트가 앞선다는 점을 증명합니다.", "vocab": [{"w": "adjudicate (v.)", "clue": "", "def": "To judge a formal debate impartially based strictly on arguments made in the round.", "kr": ""}, {"w": "comparative weighing (n.)", "clue": "", "def": "Proving why your team's Impact matters more even if the opponent's point is partly true.", "kr": ""}, {"w": "even-if concession (n.)", "clue": "", "def": "Granting an opponent's minor point generously before proving your Impact still wins.", "kr": ""}, {"w": "reprise / rebuild (v.)", "clue": "", "def": "To repair your teammate's attacked pillar with fresh reasoning rather than repeating it.", "kr": ""}, {"w": "representation gap (n.)", "clue": "", "def": "When a group affected by laws has no formal voice at the ballot box.", "kr": ""}, {"w": "crystallize (v.)", "clue": "", "def": "To boil a 6-speech debate down to its two clearest decision questions in the Whip speech.", "kr": ""}], "brief_title": "Curated Three-Source Research Lab", "brief_badge": "Contrasting Evidence Briefing", "pro_lbl": "Source A · Longitudinal Habit-Formation Study (Pro)", "pro_txt": "Voters who cast a ballot in their very first eligible election are ~40% more likely to remain regular voters in their thirties. Casting a first vote at 16–17 while supported by universal school civics lifts turnout across working-class as well as college-bound youth.", "con_lbl": "Source B · Comparative Electoral Turnout & Partisan Targeting Study (Con)", "con_txt": "In jurisdictions where voting was lowered without mandatory non-partisan school safeguards, political campaigns targeted high-school social feeds aggressively, and overall election outcomes shifted by less than 1% while polarized classroom arguments rose.", "ctx_lbl": "Source C · Youth Employment & Public Service Statistics (Context)", "ctx_txt": "Across OECD economies, hundreds of thousands of 16- and 17-year-olds work registered part-time jobs, use public buses daily, and sit under national high-school curriculum and university-entrance laws.", "check_qs": ["1. Deepening Your Showcase Case (Sources A & C): What lifelong Impact does Source A add beyond a single election?", "2. Stress-Testing Implementation (Source B): What risk of political campaigning in high schools does Source B raise, and how can teams clash over it?"], "drill_title": "Two-Week Showcase Arc (Part 2): Delivering & Judging the Championship Round", "drill_prompt": "Write 1 polished 'Even if...' Comparative Weighing sentence for your Showcase side on Voting at 16: 'Even if [opponent's best point], our side still outweighs because...'", "sample_pro": "[GW — Showcase Whip] Two clashes decided this Showcase. First, on Competence: Opposition pointed to teen impulse control, yet never disproved that voting is calm 'cold cognition'—and adults with imperfect knowledge still keep their democratic rights. Second, on Lifelong Impact: Source A proves starting at 16 inside universal school civics raises lifelong turnout by 40%, especially for working-class youth. Building a fairer democracy for forty years outweighs a two-year tradition.", "sample_con": "[OW — Showcase Whip] Even at Government's best, civics habits can be built through mock elections and funded youth councils without turning tenth-grade classrooms into partisan battlegrounds. On Legal Consistency, society draws the line at 18 for jury service, contracts, and military duty for good neuroscience reasons; on Real Impact, Source B shows lowering the age invites aggressive political targeting onto teen feeds while barely shifting policy.", "briefing_mp3": "./2b/audio/u6_briefing.mp3", "speeches_mp3": "./2b/audio/u6_speeches.mp3", "game_title": "The Rebuttal Buzzer: Showcase Final Tune-Up", "game_overview": "High-speed 20-second 'Even-If' flips and POI lightning defense to warm up every voice right before the Showcase!", "game_rules": ["Form your 3-person Showcase Teams. Teacher reads 3 sharp Voting-at-16 challenges.", "Teams rotate who taps the desk first ([PM/LO] Round 1, [Deputy] Round 2, [Whip] Round 3!) so every speaker warms up.", "Score 2 points for starting cleanly with 'Even if...' + 1 bonus point for calm vocal authority!"], "game_prompts": ["Challenge 1: 'Most 16-year-olds pay almost zero income tax, only small sales tax on snacks!'", "Challenge 2: 'Many 30-year-old adults ALSO get tricked by TikTok and partisan news!'", "Challenge 3: 'Waiting just 24 months until age 18 is a tiny delay, not permanent exclusion!'"], "yt": {"badge": "Unit 6 Curated Topic Video", "channel": "Sky News", "title": "Votes at 16 - Is It Needed?", "watch_url": "https://www.youtube.com/watch?v=j67XYXKG4tc", "embed_url": "https://www.youtube-nocookie.com/embed/j67XYXKG4tc?rel=0", "thumb_url": "https://i.ytimg.com/vi/j67XYXKG4tc/hqdefault.jpg", "search_url": "https://www.youtube.com/results?search_query=What+Happened+When+Austria+Lowered+the+Voting+Age+to+16%3F+educational+news+explainer"}, "mcqs": [{"cat": "Unit 6 Concept & Clash Check", "q": "How does an 'Even-If' Comparative Weighing statement work in Unit 6 Showcase speeches?", "opts": ["Pretending the opposing bench never spoke a single word.", "Granting an opponent's minor point generously, then proving your team's Impact still outweighs in scope or duration.", "Apologizing and forfeiting the round to the other side."], "ok_idx": 1}, {"cat": "Unit 6 Concept & Clash Check", "q": "What lifelong democratic effect did Unit 6 Source A find for citizens who vote in their first eligible election?", "opts": ["They never need to read news articles again.", "They automatically become members of parliament at age 21.", "They are roughly 40% more likely to remain regular lifelong voters in their thirties."], "ok_idx": 2}]}]};
+    const ROOT_REL = ".";
+    let curU = 0, curMode = 'read', showKr = false;
+    let pTab = 0, mSel = -1, mDone = {}, qIdx = 0, qScore = 0;
+    let bvPage = 6, bvSingle = false;
+    const aud = document.getElementById('hubAudio');
+
+    function escH(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+
+    function stopAll() {
+      try { aud.pause(); aud.currentTime = 0; } catch(e) {}
+      document.querySelectorAll('.play-status').forEach(el => el.textContent = '');
+    }
+
+    aud.addEventListener('ended', () => {
+      document.querySelectorAll('.play-status').forEach(el => el.textContent = 'Finished');
+    });
+
+    function playTrack(src, rate, statId) {
+      stopAll();
+      aud.src = src;
+      aud.playbackRate = rate;
+      const st = document.getElementById(statId);
+      if (st) st.textContent = `Playing (${rate.toFixed(2)}x)...`;
+      aud.play().catch(() => { if (st) st.textContent = 'Tap again to play audio'; });
+    }
+
+    function toggleKr() {
+      showKr = !showKr;
+      document.body.classList.toggle('show-kr', showKr);
+      document.getElementById('krToggleBtn').classList.toggle('active', showKr);
+    }
+
+    let tIv = null, tRem = 60;
+    function chime(freq, dur) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.frequency.value = freq; osc.connect(g); g.connect(ctx.destination);
+        osc.start(); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur); osc.stop(ctx.currentTime + dur);
+      } catch(e) {}
+    }
+    function fmtTime(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+    function runTimer(sec) {
+      clearInterval(tIv); tRem = sec;
+      document.getElementById('tDisp').textContent = fmtTime(tRem);
+      chime(660, 0.18);
+      tIv = setInterval(() => {
+        tRem--;
+        document.getElementById('tDisp').textContent = fmtTime(Math.max(0, tRem));
+        if (tRem === 15 && sec >= 60) chime(520, 0.22);
+        if (tRem <= 0) { clearInterval(tIv); chime(880, 0.55); }
+      }, 1000);
+    }
+    function stopTimer() { clearInterval(tIv); }
+
+    function selectUnit(idx) {
+      stopAll();
+      curU = Math.max(0, Math.min(DATA.units.length - 1, idx));
+      mSel = -1; mDone = {}; qIdx = 0; qScore = 0;
+      const u = DATA.units[curU];
+      bvPage = u ? u.pdf_page_start : 6;
+      const topLink = document.getElementById('topAssignLink');
+      if (topLink && u) topLink.href = `${ROOT_REL}/assign.html?book=${DATA.code_low}&unit=${u.num}`;
+      renderTabs();
+      renderStage();
+    }
+
+    function setMode(m) {
+      stopAll();
+      curMode = m;
+      ['read', 'video', 'practice', 'classroom'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        if (btn) btn.classList.toggle('active', k === m);
+      });
+      renderStage();
+    }
+
+    function renderTabs() {
+      document.getElementById('unitTabs').innerHTML = DATA.units.map((u, i) =>
+        `<button type="button" class="pill-btn ${i === curU ? 'active' : ''}" onclick="selectUnit(${i})">Unit ${u.num}: ${escH(u.skill)}</button>`
+      ).join('');
+    }
+
+    function loadYtEmbed(boxId, embedUrl) {
+      const box = document.getElementById(boxId);
+      if (!box || !embedUrl) return;
+      const sep = embedUrl.includes('?') ? '&' : '?';
+      box.innerHTML = `<iframe src="${escH(embedUrl)}${sep}autoplay=1" title="Curated Debate Topic Video" style="width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function renderStage() {
+      const u = DATA.units[curU];
+      const st = document.getElementById('mainStage');
+      if (!u) return;
+
+      if (curMode === 'read') {
+        const krBanner = u.kr_overview ? `<div class="kr-tag">교사 한국어 가이드: ${escH(u.kr_overview)}</div>` : '';
+        const kwHtml = `<div class="kw-grid">` + u.vocab.map(v =>
+          `<div><strong style="color:var(--col-dark);">${escH(v.w)}</strong>${v.kr ? ` <span class="kr-tag">${escH(v.kr)}</span>` : ''}: ${escH(v.def)}</div>`
+        ).join('') + `</div>`;
+        const ctxHtml = u.ctx_txt ? `<div style="margin-top:14px;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:10px;padding:13px 16px;font-size:15px;">
+          <strong style="color:var(--col-dark);text-transform:uppercase;font-size:12px;letter-spacing:0.05em;display:block;margin-bottom:4px;">${escH(u.ctx_lbl)}</strong>
+          ${escH(u.ctx_txt)}
+        </div>` : '';
+
+        st.innerHTML = `
+          <div class="motion-banner">
+            <div style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:0.06em;">Unit ${u.num} Debate Motion &middot; ${escH(u.pages_label)}</div>
+            <h3>&ldquo;${escH(u.motion)}&rdquo;</h3>
+            <div style="font-size:14px;color:#334155;margin-top:5px;"><strong>Speaking Goal:</strong> ${escH(u.goal)}</div>
+            ${krBanner}
+          </div>
+
+          <div class="reading-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <div style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:0.06em;">${escH(u.brief_badge)} &middot; Target Vocabulary &amp; Perspectives</div>
+                <h2 style="margin:3px 0 0;font-family:Georgia,serif;font-size:22px;">${escH(u.brief_title)}</h2>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <span class="play-status" id="bstat" style="font-size:12.5px;font-weight:700;color:var(--col-dark);"></span>
+                <button type="button" class="pill-btn active" onclick="playTrack('${escH(u.briefing_mp3)}', 1.0, 'bstat')">&#9654; 1.0x Briefing MP3</button>
+                <button type="button" class="pill-btn" onclick="playTrack('${escH(u.briefing_mp3)}', 0.85, 'bstat')">&#9654; 0.85x Slow</button>
+                <button type="button" class="pill-btn" onclick="stopAll()">Stop</button>
+              </div>
+            </div>
+            ${kwHtml}
+            <div class="two-sides">
+              <div class="side-box side-pro">
+                <span class="side-lbl" style="color:var(--col);">${escH(u.pro_lbl)}</span>
+                ${escH(u.pro_txt)}
+              </div>
+              <div class="side-box side-con">
+                <span class="side-lbl" style="color:var(--opp);">${escH(u.con_lbl)}</span>
+                ${escH(u.con_txt)}
+              </div>
+            </div>
+            ${ctxHtml}
+          </div>
+
+          <div class="reading-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <div>
+                <div style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:0.06em;">Parliamentary Podium Models &middot; ${escH(DATA.model_acronym)}</div>
+                <h2 style="margin:3px 0 0;font-family:Georgia,serif;font-size:22px;">Government &amp; Opposition Model Speeches</h2>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <span class="play-status" id="sstat" style="font-size:12.5px;font-weight:700;color:var(--col-dark);"></span>
+                <button type="button" class="pill-btn active" onclick="playTrack('${escH(u.speeches_mp3)}', 1.0, 'sstat')">&#9654; 1.0x Model Speeches MP3</button>
+                <button type="button" class="pill-btn" onclick="playTrack('${escH(u.speeches_mp3)}', 0.85, 'sstat')">&#9654; 0.85x Slow</button>
+                <button type="button" class="pill-btn" onclick="stopAll()">Stop</button>
+              </div>
+            </div>
+            <div class="two-sides">
+              <div class="side-box side-pro">
+                <span class="side-lbl" style="color:var(--col);">Government (Proposition) Model Speech</span>
+                ${escH(u.sample_pro)}
+              </div>
+              <div class="side-box side-con">
+                <span class="side-lbl" style="color:var(--opp);">Opposition Model Speech</span>
+                ${escH(u.sample_con)}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (curMode === 'video') {
+        const yt = u.yt || {};
+        const boxId = `ytbox_${u.num}`;
+        const rulesHtml = (u.game_rules || []).map(r => `<li style="margin-bottom:5px;">${escH(r)}</li>`).join('');
+        const promptsHtml = (u.game_prompts || []).map(p => `<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-left:4px solid var(--col);padding:10px 14px;border-radius:8px;font-weight:600;font-size:14.5px;">${escH(p)}</div>`).join('');
+        st.innerHTML = `
+          <div class="reading-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:0.06em;">${escH(yt.badge)}</span>
+              <span style="background:var(--tint);border:1px solid var(--col);color:var(--col-dark);font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;">${escH(yt.channel)}</span>
+            </div>
+            <h2 style="margin:6px 0 4px;font-family:Georgia,serif;font-size:22px;">${escH(yt.title)}</h2>
+            <div style="font-size:14px;color:#475569;">Background topic video hook for <strong>&ldquo;${escH(u.motion)}&rdquo;</strong>. Play inside the privacy-enhanced embed or open on YouTube.</div>
+            <div class="yt-stage" id="${boxId}">
+              <img src="${escH(yt.thumb_url)}" draggable="false" alt="${escH(yt.title)}"/>
+              <button type="button" class="yt-play-overlay" onclick="loadYtEmbed('${boxId}', '${escH(yt.embed_url)}')">
+                <span class="yt-play-pill">&#9654; Play Embedded Topic Video</span>
+                <span style="font-size:12px;margin-top:7px;font-weight:600;opacity:0.95;">Privacy-Enhanced youtube-nocookie.com</span>
+              </button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="pill-btn active" href="${escH(yt.watch_url)}" target="_blank" rel="noopener">Open Video on YouTube &nearr;</a>
+              <a class="pill-btn" href="${escH(yt.search_url)}" target="_blank" rel="noopener">Explore More Topic Videos &nearr;</a>
+            </div>
+          </div>
+
+          <div class="reading-card">
+            <div style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:0.06em;">Unit ${u.num} Interactive Speaking Game Lab</div>
+            <h2 style="margin:4px 0 6px;font-family:Georgia,serif;font-size:22px;">${escH(u.game_title)}</h2>
+            <p style="margin:0 0 10px;color:#334155;font-size:15px;">${escH(u.game_overview)}</p>
+            <ol style="margin:0 0 14px;padding-left:20px;font-size:14.5px;color:#1E293B;">${rulesHtml}</ol>
+            <div style="display:flex;flex-direction:column;gap:9px;">${promptsHtml}</div>
+          </div>
+        `;
+      } else if (curMode === 'practice') {
+        renderPractice(u, st);
+      } else {
+        renderClassroomAndViewer(u, st);
+      }
+    }
+
+    function renderPractice(u, st) {
+      const nav = `<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        <button type="button" class="pill-btn ${pTab===0?'active':''}" onclick="pTab=0;renderStage()">Part A &middot; Debate Vocabulary Match</button>
+        <button type="button" class="pill-btn ${pTab===1?'active':''}" onclick="pTab=1;renderStage()">Part B &middot; Concept &amp; Clash Quick-Check</button>
+        <button type="button" class="pill-btn ${pTab===2?'active':''}" onclick="pTab=2;renderStage()">Part C &middot; Core Strategy &amp; Skill Drill</button>
+      </div>`;
+
+      if (pTab === 0) {
+        const words = (u.vocab || []).slice(0, 6);
+        const defs = words.map((w, idx) => ({idx, def: w.def})).sort((a, b) => a.def.localeCompare(b.def));
+        st.innerHTML = nav + `<div class="game-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;">Terminology Warm-Up</div>
+              <div style="font-size:16px;font-weight:700;">Tap a Debate Term on the left, then tap its matching definition on the right.</div>
+            </div>
+            <button type="button" class="pill-btn" onclick="mSel=-1;mDone={};renderStage()">Reset Match</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${words.map((w, idx) => `<div class="tile ${mDone[idx]?'done':''}" style="${mSel===idx?'border-color:var(--col);background:#FFFFFF;box-shadow:0 0 0 2px var(--col);':''}" onclick="pickWord(${idx})">
+                <strong>${idx+1}. ${escH(w.w)}</strong>
+                ${w.kr ? `<span class="kr-tag" style="margin-left:6px;">${escH(w.kr)}</span>` : ''}
+              </div>`).join('')}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${defs.map(d => `<div class="tile ${mDone[d.idx]?'done':''}" onclick="pickDef(${d.idx})">${escH(d.def)}</div>`).join('')}
+            </div>
+          </div>
+          <div id="mMsg" style="margin-top:12px;font-weight:700;"></div>
+        </div>`;
+      } else if (pTab === 1) {
+        const qs = u.mcqs || [];
+        const q = qs[qIdx % qs.length];
+        st.innerHTML = nav + `<div class="game-card">
+          <div style="background:var(--tint);border:1px solid var(--col);border-radius:10px;padding:12px 15px;margin-bottom:14px;font-size:14.5px;">
+            <strong style="color:var(--col-dark);">${escH(u.skill_title)}:</strong> ${escH(u.skill_explain)}
+          </div>
+          <div style="font-size:13px;font-weight:800;color:var(--col);text-transform:uppercase;">${escH(q.cat)} &middot; Question ${(qIdx % qs.length) + 1} of ${qs.length} &middot; Score: ${qScore}</div>
+          <div style="font-size:18.5px;font-weight:700;margin:8px 0 14px;">${escH(q.q)}</div>
+          <div class="tile-grid">
+            ${q.opts.map((opt, oi) => `<div class="tile" onclick="checkMcq(${oi}, ${q.ok_idx})"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escH(opt)}</div>`).join('')}
+          </div>
+          <div id="qMsg" style="margin-top:14px;font-weight:700;"></div>
+        </div>`;
+      } else {
+        st.innerHTML = nav + `<div class="game-card">
+          <div style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;">Unit ${u.num} Strategy Workshop</div>
+          <h3 style="margin:4px 0 8px;font-family:Georgia,serif;font-size:21px;">${escH(u.skill_title)}</h3>
+          <div style="background:var(--tint);border:1px solid var(--col);border-radius:10px;padding:13px 16px;margin-bottom:14px;font-size:15px;">
+            ${escH(u.skill_explain)}
+          </div>
+          <div style="font-weight:700;font-size:15.5px;margin-bottom:10px;">${escH(u.drill_title)}:</div>
+          <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:10px;padding:13px 16px;font-size:15px;margin-bottom:14px;">
+            ${escH(u.drill_prompt)}
+          </div>
+          <a class="pill-btn active" href="${ROOT_REL}/assign.html?book=${DATA.code_low}&amp;unit=${u.num}">Complete &amp; Save Turn-In PDF in Digital Workbook &rarr;</a>
+        </div>`;
+      }
+    }
+
+    function pickWord(idx) { if (mDone[idx]) return; mSel = idx; renderStage(); }
+    function pickDef(idx) {
+      if (mSel < 0 || mDone[idx]) return;
+      const el = document.getElementById('mMsg');
+      if (mSel === idx) {
+        mDone[idx] = true; mSel = -1; renderStage();
+        const doneCount = Object.keys(mDone).length;
+        const el2 = document.getElementById('mMsg');
+        if (el2) el2.innerHTML = `<span class="badge-strong">STRONG</span> Matched ${doneCount} of 6 debate terms!`;
+      } else if (el) {
+        el.innerHTML = `<span class="badge-notquite">NOT QUITE</span> Re-read the definition clues carefully and try again.`;
+      }
+    }
+
+    function checkMcq(pick, ok) {
+      const m = document.getElementById('qMsg');
+      if (!m) return;
+      if (pick === ok) {
+        qScore++;
+        m.innerHTML = `<span class="badge-strong">STRONG</span> Spot-on reasoning! <button type="button" class="pill-btn active" style="margin-left:10px;" onclick="qIdx++;renderStage()">Next Question &rarr;</button>`;
+      } else {
+        m.innerHTML = `<span class="badge-notquite">NOT QUITE</span> Check the strategy box above and test the other options.`;
+      }
+    }
+
+    function visBookPages(p) {
+      const total = DATA.pages_imgs.length;
+      if (bvSingle || p === 1 || p === total || p === 2) return [p];
+      const s = (p % 2 === 1) ? p : p - 1;
+      return (s + 1 < total) ? [s, s + 1] : [p];
+    }
+    function bvPrev() { const vp = visBookPages(bvPage); if (vp[0] > 1) { bvPage = visBookPages(vp[0] - 1)[0]; renderStage(); } }
+    function bvNext() { const vp = visBookPages(bvPage); if (vp[vp.length - 1] < DATA.pages_imgs.length) { bvPage = vp[vp.length - 1] + 1; renderStage(); } }
+
+    function renderClassroomAndViewer(u, st) {
+      const vp = visBookPages(bvPage);
+      const imgsHtml = vp.map(p => `
+        <div class="bv-page ${bvSingle ? 'single' : ''}" onclick="bvNext()">
+          <img src="${escH(DATA.pages_imgs[p - 1])}" draggable="false" alt="Page ${p}"/>
+        </div>`).join('');
+
+      const pageOpts = DATA.pages_imgs.map((_, i) => {
+        const p = i + 1;
+        const lbl = p === 1 ? 'Front Cover' : (p === 46 ? 'Back Cover' : `Student Book p. ${p - 1}`);
+        return `<option value="${p}" ${p === vp[0] ? 'selected' : ''}>${lbl}</option>`;
+      }).join('');
+
+      st.innerHTML = `
+        <div class="reading-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--col);text-transform:uppercase;letter-spacing:0.06em;">Google Classroom Ready &middot; Chromebook, iPad &amp; PC</div>
+              <h2 style="margin:3px 0 4px;font-family:Georgia,serif;font-size:22px;">Unit ${u.num} Digital Debate Workbook &amp; 1-Click PDF Turn-In</h2>
+            </div>
+            <a class="pill-btn pill-dark" href="${ROOT_REL}/classroom_teacher.html?book=${DATA.code_low}">Teacher Assignment Link Builder</a>
+          </div>
+          <p style="color:#475569;font-size:14.5px;margin:6px 0 0;">
+            Enrolled AE EDU students can complete Unit ${u.num} vocabulary/skill drills, source checks, role-routed <strong>[PM/LO] &middot; [Deputy] &middot; [Whip]</strong> prep notes, and live debate flow directly in the browser and click <strong>Finish &amp; Save Turn-In PDF</strong> for Google Classroom.
+          </p>
+          <div class="gc-grid">
+            <div class="gc-card">
+              <div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--col);text-transform:uppercase;">Full Unit Digital Packet (${escH(u.pages_label)})</div>
+                <div style="font-family:Georgia,serif;font-size:17px;font-weight:700;margin-top:4px;">Unit ${u.num}: ${escH(u.skill)}</div>
+              </div>
+              <a class="pill-btn active" href="${ROOT_REL}/assign.html?book=${DATA.code_low}&amp;unit=${u.num}">Open Digital Workbook &rarr;</a>
+            </div>
+            <div class="gc-card">
+              <div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--col);text-transform:uppercase;">Pre-Debate Case &amp; Evidence Prep</div>
+                <div style="font-family:Georgia,serif;font-size:17px;font-weight:700;margin-top:4px;">Briefing Check &amp; Role-Routed Case Builder</div>
+              </div>
+              <a class="pill-btn active" href="${ROOT_REL}/assign.html?book=${DATA.code_low}&amp;unit=${u.num}&amp;part=prep">Open Prep Assignment &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-viewer">
+          <div class="bv-bar">
+            <strong style="font-size:14px;">Book ${escH(DATA.code)} Print-Exact Digital Pages (${vp.length === 2 ? `PDF pp. ${vp[0]}–${vp[1]}` : `PDF p. ${vp[0]}`} of 46)</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+              <button type="button" class="pill-btn" onclick="bvPrev()">&larr; Prev</button>
+              <select style="padding:6px 10px;border-radius:8px;border:1px solid #475569;background:#1E293B;color:#FFF;font-weight:700;" onchange="bvPage=parseInt(this.value,10);renderStage()">${pageOpts}</select>
+              <button type="button" class="pill-btn" onclick="bvNext()">Next &rarr;</button>
+              <button type="button" class="pill-btn ${bvSingle?'active':''}" onclick="bvSingle=!bvSingle;renderStage()">${bvSingle ? '2-Page Spread' : '1-Page Zoom'}</button>
+            </div>
+          </div>
+          <div class="bv-spread">${imgsHtml}</div>
+        </div>
+      `;
+    }
+
+    function applyHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      const m = h.match(/^#(?:unit-|u)([1-6])$/);
+      if (m) selectUnit(parseInt(m[1], 10) - 1);
+      else selectUnit(0);
+    }
+    window.addEventListener('hashchange', applyHash);
+    applyHash();
+  </script>
+</body>
+</html>

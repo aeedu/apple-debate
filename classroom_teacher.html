@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AE EDU Podium &amp; Proof — Google Classroom Teacher Link Builder</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; }
+    .hdr { background: #FFFFFF; border-bottom: 3px solid #C5A059; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; font-family: Georgia, serif; font-size: 20px; font-weight: 700; }
+    .brand img { height: 36px; width: auto; }
+    .wrap { max-width: 920px; margin: 28px auto 60px; padding: 0 18px; }
+    .card { background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 24px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); margin-bottom: 20px; }
+    .btn { background: #0F172A; color: #FFFFFF; border: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-teal { background: #216B72; }
+    input, select { padding: 10px 12px; border-radius: 9px; border: 1.5px solid #CBD5E1; font-size: 15px; width: 100%; }
+    label { font-weight: 700; font-size: 13.5px; color: #334155; display: block; margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <a class="brand" href="./index.html"><img src="./apple_logo_ringless_trimmed.png" alt="AE EDU"/> <span>AE EDU <span style="color:#216B72;">Podium &amp; Proof</span> &middot; Teacher Link Builder</span></a>
+    <a class="btn" href="./index.html">&larr; Back to 6-Book Hub</a>
+  </div>
+  <div class="wrap">
+    <div class="card" id="gateCard">
+      <h2 style="margin-top:0;font-family:Georgia,serif;">Teacher Access Gate</h2>
+      <p style="color:#475569;">Enter the AE EDU Teacher Passcode to build custom Google Classroom debate assignment links across Books 1A&ndash;3B.</p>
+      <div style="display:flex;gap:10px;max-width:420px;">
+        <input type="password" id="tCode" placeholder="Teacher passcode..." onkeydown="if(event.key==='Enter')unlock()"/>
+        <button class="btn btn-teal" type="button" onclick="unlock()">Unlock</button>
+      </div>
+      <div id="gErr" style="color:#B91C1C;font-weight:700;margin-top:10px;"></div>
+    </div>
+
+    <div class="card" id="builderCard" style="display:none;">
+      <h2 style="margin-top:0;font-family:Georgia,serif;">Create Google Classroom Digital Debate Assignment</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;">
+        <div><label>1. Select Volume (1A&ndash;3B)</label><select id="bSel" onchange="syncUnits()"></select></div>
+        <div><label>2. Select Debate Unit (1&ndash;6)</label><select id="uSel" onchange="updateLink()"></select></div>
+        <div><label>3. Assignment Scope</label>
+          <select id="pSel" onchange="updateLink()">
+            <option value="full">Full Unit (Drill + Briefing + Case Prep + Live Flow)</option>
+            <option value="prep">Pre-Debate Prep Only (Drill + Briefing + Role Case Prep)</option>
+            <option value="flow">Live Debate Flow &amp; Post-Round Retry Only</option>
+          </select>
+        </div>
+      </div>
+      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:10px;padding:14px;margin-bottom:16px;">
+        <div style="font-size:12.5px;font-weight:800;color:#216B72;text-transform:uppercase;">Generated Student Assignment URL (Student Class Code: APPLE2026)</div>
+        <input type="text" id="outUrl" readonly style="margin-top:6px;background:#FFFFFF;font-family:Consolas,monospace;font-size:13.5px;"/>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button class="btn btn-teal" type="button" onclick="navigator.clipboard.writeText(document.getElementById('outUrl').value);this.textContent='Copied URL!';setTimeout(()=>this.textContent='Copy Assignment Link',1600)">Copy Assignment Link</button>
+        <a class="btn" id="gcShare" href="#" target="_blank" rel="noopener">Share to Google Classroom &nearr;</a>
+        <a class="btn" id="openPrev" href="#" target="_blank" rel="noopener" style="background:#475569;">Preview Student View &nearr;</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    
+function sha256Hex(ascii) {
+  function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+  var mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length', i, j, result = '';
+  var words = [], asciiBitLength = ascii[lengthProperty] * 8;
+  var hash = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var k = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  ascii += '\x80';
+  while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii[lengthProperty]; i++) {
+    j = ascii.charCodeAt(i);
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+  words[words[lengthProperty]] = (asciiBitLength);
+  for (j = 0; j < words[lengthProperty];) {
+    var w = words.slice(j, j += 16), oldHash = hash.slice(0);
+    for (i = 0; i < 64; i++) {
+      var w15 = w[i - 15], w2 = w[i - 2];
+      var a = hash[0], e = hash[4];
+      var temp1 = hash[7]
+        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+      var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+      hash.pop();
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      var b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+    const T_HASH = "56282cfbede2abd6ae936553a15bb22025fa115c4be022f7f8b126469a232237";
+    const BOOKS = [{"code": "1A", "code_low": "1a", "title": "First Stand", "subtitle": "Foundations of Argument, A.R.E. Speeches & Parliamentary Speaker Roles", "color": "#216B72", "units": [{"num": 1, "skill": "Opinion vs. Assertion & Delivery", "motion": "This House would ban junk food in movie theaters.", "pages_label": "Student Book pp. 5–10"}, {"num": 2, "skill": "A.R.E. Mechanics & Logic Repair", "motion": "This House would require pet owners to adopt from shelters instead of buying from stores.", "pages_label": "Student Book pp. 11–16"}, {"num": 3, "skill": "Persuasive Pitching & PM/LO Setups", "motion": "This House would replace human police officers with AI robot units.", "pages_label": "Student Book pp. 17–22"}, {"num": 4, "skill": "Active Listening & 2-Step Rebuttal", "motion": "This House would ban private cars in major city centers.", "pages_label": "Student Book pp. 23–28"}, {"num": 5, "skill": "High-Speed Clash & Whip Summaries", "motion": "This House would grant wild animals legal human rights.", "pages_label": "Student Book pp. 29–34"}, {"num": 6, "skill": "Role Simulation & Survival Debate", "motion": "This House would prioritize scientists over politicians in the underground bunker.", "pages_label": "Student Book pp. 35–40"}]}, {"code": "1B", "code_low": "1b", "title": "First Stand", "subtitle": "Non-Overlapping Team Cases, Trade-Offs, Rebuttal & Grand Showcase", "color": "#15803D", "units": [{"num": 1, "skill": "Team Argument Flow & Case Building", "motion": "This House would ban artificial intelligence in student creative writing competitions.", "pages_label": "Student Book pp. 5–10"}, {"num": 2, "skill": "Evidence Comparison & Fair Trade-Offs", "motion": "This House would replace printed school textbooks with digital tablets.", "pages_label": "Student Book pp. 11–16"}, {"num": 3, "skill": "Anticipating Counterarguments", "motion": "This House would start middle school classes one hour later each morning.", "pages_label": "Student Book pp. 17–22"}, {"num": 4, "skill": "Weighing Community Impact", "motion": "This House would ban disposable plastic cups in all cafes and convenience stores.", "pages_label": "Student Book pp. 23–28"}, {"num": 5, "skill": "Two-Pillar Team Coordination", "motion": "This House would replace traditional city zoos with virtual wildlife sanctuaries.", "pages_label": "Student Book pp. 29–34"}, {"num": 6, "skill": "Grand Showcase Debate & Evaluation", "motion": "This House would ban all physical cash and move to 100% digital currency.", "pages_label": "Student Book pp. 35–40"}]}, {"code": "2A", "code_low": "2a", "title": "Case & Clash", "subtitle": "A.R.E.I. Impact Strategy, Rhetoric, Curated Sources & Points of Information", "color": "#88562F", "units": [{"num": 1, "skill": "Role Refresher & A.R.E.I. Case Setup", "motion": "This House would mandate daily physical education in all middle schools.", "pages_label": "Student Book pp. 5–10"}, {"num": 2, "skill": "Rhetorical Persuasion (Ethos / Pathos / Logos)", "motion": "This House would mandate a health tax on fast food and sugary drinks.", "pages_label": "Student Book pp. 11–16"}, {"num": 3, "skill": "Framing Status Quo & Problem Definition", "motion": "This House would ban social media algorithms from targeting minors under 18.", "pages_label": "Student Book pp. 17–22"}, {"num": 4, "skill": "Points of Information (POIs) & Defense", "motion": "This House would allow students to grade their teachers anonymously.", "pages_label": "Student Book pp. 23–28"}, {"num": 5, "skill": "Counter-Framing & Grouped Rebuttals", "motion": "This House would ban fast-fashion advertising targeted at teenagers.", "pages_label": "Student Book pp. 29–34"}, {"num": 6, "skill": "Guided Research & Source Credibility", "motion": "This House would ban all single-use plastic packaging nationwide.", "pages_label": "Student Book pp. 35–40"}]}, {"code": "2B", "code_low": "2b", "title": "Case & Clash", "subtitle": "Pre-Emptive Shields, Live 15s POIs, Opportunity Cost & Showcase Debate", "color": "#0369A1", "units": [{"num": 1, "skill": "Pre-Emptive Rebuttal & Evidence Comparison", "motion": "This House would abolish daily homework for all students before high school.", "pages_label": "Student Book pp. 5–10"}, {"num": 2, "skill": "Multi-Stakeholder Clash & Historical Framing", "motion": "This House would require museums to return historical artifacts to their countries of origin.", "pages_label": "Student Book pp. 11–16"}, {"num": 3, "skill": "Policy Cost-Benefit & Trade-Off Weighing", "motion": "This House would make all public buses and subways 100% free for riders under age 20.", "pages_label": "Student Book pp. 17–22"}, {"num": 4, "skill": "Cultural Synthesis & Weighing Intangibles", "motion": "This House would replace historical Chinese-character signboards on national heritage palaces with Hangul signboards.", "pages_label": "Student Book pp. 23–28"}, {"num": 5, "skill": "Advanced Case Building & Strategy (Showcase Prep)", "motion": "This House would lower the national voting age to 16 (Case Prep).", "pages_label": "Student Book pp. 29–34"}, {"num": 6, "skill": "Mid-Year Showcase Debate", "motion": "This House would lower the national voting age to 16 (Showcase Round).", "pages_label": "Student Book pp. 35–40"}]}, {"code": "3A", "code_low": "3a", "title": "Flow & Verdict", "subtitle": "Arrow-Note Flowing, Logical Fallacies, Global Rules & Three-Factor Weighing", "color": "#3E5166", "units": [{"num": 1, "skill": "Advanced Flow-Sheeting (Arrow Notes)", "motion": "This House would ban smartphones throughout the entire school day, including lunch and breaks.", "pages_label": "Student Book pp. 5–10"}, {"num": 2, "skill": "Impact Extrapolation ('So What?' Drills)", "motion": "This House would adopt a four-day school week for all middle and high schools.", "pages_label": "Student Book pp. 11–16"}, {"num": 3, "skill": "Logical Fallacies & Real-Time Spotting", "motion": "This House would ban parents and family channels from monetizing social media videos featuring children under 16.", "pages_label": "Student Book pp. 17–22"}, {"num": 4, "skill": "International Rules & Global Compliance", "motion": "This House would ban cosmetic and skincare testing on animals worldwide.", "pages_label": "Student Book pp. 23–28"}, {"num": 5, "skill": "Fair Framing & Academic Neutrality", "motion": "This House would replace single-day university entrance exams with multi-year school records and project portfolios.", "pages_label": "Student Book pp. 29–34"}, {"num": 6, "skill": "Resource Triage & Three-Factor Weighing", "motion": "This House would prioritize deep-ocean exploration and marine protection over crewed missions to Mars.", "pages_label": "Student Book pp. 35–40"}]}, {"code": "3B", "code_low": "3b", "title": "Flow & Verdict", "subtitle": "Dynamic Incentives, Externalities, 'Even-If' Turns & Championship Finals", "color": "#1B365D", "units": [{"num": 1, "skill": "Incentive Architecture & Market Design", "motion": "This House would ban randomized 'loot box' and gacha purchases in video games for players under 18.", "pages_label": "Student Book pp. 5–10"}, {"num": 2, "skill": "Community Trade-Offs & Negative Externalities", "motion": "This House would strictly cap daily tourist numbers in historic neighborhoods and fragile island destinations.", "pages_label": "Student Book pp. 11–16"}, {"num": 3, "skill": "Principled Rights & 'Even-If' Turns", "motion": "This House would require all middle and high school students to complete 40 hours of community service to graduate.", "pages_label": "Student Book pp. 17–22"}, {"num": 4, "skill": "Risk Calculus & Comparing Imperfect Worlds", "motion": "This House would replace traditional classroom lectures in core subjects with adaptive AI tutors, shifting human teachers to mentorship and discussion.", "pages_label": "Student Book pp. 23–28"}, {"num": 5, "skill": "Championship Case Building & Synthesis (Finals Prep)", "motion": "This House would ban social media accounts for all users under age 16 (Case Prep).", "pages_label": "Student Book pp. 29–34"}, {"num": 6, "skill": "Championship Showcase Debate & Adjudication", "motion": "This House would ban social media accounts for all users under age 16 (Championship Finals).", "pages_label": "Student Book pp. 35–40"}]}];
+    const BASE = "https://aeedu.github.io/apple-debate";
+
+    function unlock() {
+      const v = (document.getElementById('tCode').value || '').trim();
+      if (sha256Hex(v) === T_HASH) {
+        sessionStorage.setItem('ae_deb_t_ok', '1');
+        document.getElementById('gateCard').style.display = 'none';
+        document.getElementById('builderCard').style.display = 'block';
+        initBuilder();
+      } else {
+        document.getElementById('gErr').textContent = 'Incorrect teacher passcode.';
+      }
+    }
+
+    function initBuilder() {
+      const params = new URLSearchParams(location.search);
+      const wantB = (params.get('book') || '1a').toLowerCase();
+      const bSel = document.getElementById('bSel');
+      bSel.innerHTML = BOOKS.map((b, i) => `<option value="${i}" ${b.code_low===wantB?'selected':''}>Book ${b.code} · ${b.title}</option>`).join('');
+      syncUnits();
+    }
+
+    function syncUnits() {
+      const b = BOOKS[parseInt(document.getElementById('bSel').value || '0', 10)];
+      document.getElementById('uSel').innerHTML = b.units.map(u => `<option value="${u.num}">Unit ${u.num}: ${u.skill} (${u.pages_label})</option>`).join('');
+      updateLink();
+    }
+
+    function updateLink() {
+      const b = BOOKS[parseInt(document.getElementById('bSel').value || '0', 10)];
+      const unum = document.getElementById('uSel').value;
+      const part = document.getElementById('pSel').value;
+      const q = `book=${b.code_low}&unit=${unum}${part !== 'full' ? '&part=' + part : ''}`;
+      const fullUrl = `${BASE}/assign.html?${q}`;
+      document.getElementById('outUrl').value = fullUrl;
+      document.getElementById('openPrev').href = `./assign.html?${q}`;
+      document.getElementById('gcShare').href = `https://classroom.google.com/share?url=${encodeURIComponent(fullUrl)}&title=${encodeURIComponent('AE EDU Debate Book ' + b.code + ' · Unit ' + unum)}`;
+    }
+
+    if (sessionStorage.getItem('ae_deb_t_ok') === '1') {
+      document.getElementById('gateCard').style.display = 'none';
+      document.getElementById('builderCard').style.display = 'block';
+      initBuilder();
+    }
+  </script>
+</body>
+</html>
